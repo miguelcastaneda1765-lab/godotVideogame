@@ -1,0 +1,26 @@
+using Godot;
+
+public partial class Bush : Area2D
+{
+	public override void _Ready()
+	{
+		BodyEntered += OnBodyEntered;
+		BodyExited += OnBodyExited;
+	}
+
+	private void OnBodyEntered(Node2D body)
+	{
+		if (body is main.Body player)
+		{
+			player.Modulate = new Color(1, 1, 1, 0.4f);
+		}
+	}
+
+	private void OnBodyExited(Node2D body)
+	{
+		if (body is main.Body player)
+		{
+			player.Modulate = Colors.White;
+		}
+	}
+}
